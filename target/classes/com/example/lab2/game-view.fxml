@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.paint.RadialGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.lab2.GameController"
+            prefWidth="800" prefHeight="600"
+            onMouseClicked="#handleDoubleClick">
+
+    <top>
+        <Pane style="-fx-background-color: #2b2b2b;" prefHeight="80">
+            <Label fx:id="scoreLabel"
+                   layoutX="20" layoutY="15"
+                   textFill="white">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Label>
+
+            <Label fx:id="levelLabel"
+                   layoutX="20" layoutY="45"
+                   textFill="lightblue">
+                <font>
+                    <Font name="System Bold" size="12"/>
+                </font>
+            </Label>
+
+            <Label fx:id="pauseLabel"
+                   layoutX="400" layoutY="30"
+                   text="ПАУЗА"
+                   textFill="white"
+                   visible="false">
+                <font>
+                    <Font name="System Bold" size="18"/>
+                </font>
+            </Label>
+
+            <HBox layoutX="650" layoutY="25" spacing="5">
+                <Label text="Цвет:" textFill="white"/>
+                <Button fx:id="colorRedBtn" text="Красный"
+                        style="-fx-background-color: #ff4444; -fx-text-fill: white;"
+                        onAction="#setRedColor" prefWidth="60"/>
+                <Button fx:id="colorBlueBtn" text="Синий"
+                        style="-fx-background-color: #4444ff; -fx-text-fill: white;"
+                        onAction="#setBlueColor" prefWidth="60"/>
+                <Button fx:id="colorGreenBtn" text="Зеленый"
+                        style="-fx-background-color: #44ff44; -fx-text-fill: black;"
+                        onAction="#setGreenColor" prefWidth="60"/>
+            </HBox>
+        </Pane>
+    </top>
+
+    <center>
+        <Pane fx:id="gamePane" style="-fx-background-color: #f0f0f0;"
+              onMouseMoved="#handleMouseMoved"
+              onMousePressed="#handleMousePressed"
+              onMouseReleased="#handleMouseReleased"
+              onMouseDragged="#handleMouseDragged">
+
+            <Circle fx:id="ball" radius="30" onMouseClicked="#handleMouseClick">
+                <fill>
+                    <RadialGradient centerX="0.3" centerY="0.3" radius="0.7">
+                        <stops>
+                            <Stop color="white" offset="0.0"/>
+                            <Stop color="red" offset="1.0"/>
+                        </stops>
+                    </RadialGradient>
+                </fill>
+            </Circle>
+        </Pane>
+    </center>
+</BorderPane>
